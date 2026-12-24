@@ -15,29 +15,6 @@ In these six MATLAB labs, I studied discrete-time signals, convolution, Fourier 
 | [5 · FIR filtering](Lab%205/) | Placed 16 zeros on the unit circle to design a 17-tap finite impulse response filter. Tested it on chirps and audio recordings. | [Brief](Lab%205/eee321-2024f-Lab5.pdf) · [Report](Lab%205/LAB%205.pdf) · [MATLAB](Lab%205/a8.m) |
 | [6 · IIR filtering](Lab%206/) | Designed an infinite impulse response filter from poles and zeros. Used a recursive difference equation to compute the impulse response and filter chirps. | [Brief](Lab%206/eee321-2024f-Lab6.pdf) · [Report](Lab%206/LAB%206.pdf) · [MATLAB](Lab%206/a8.m) · [Voice experiment](Lab%206/untitled2.m) |
 
-## Exploring the results
-
-**Fourier series.** Figures 9 and 10 of the Lab 4 report show the rectangular pulse approximation with 75 and 150 harmonics. Adding harmonics narrows the region of oscillation around each jump, but the overshoot persists.
-
-**Filter responses.** Run this example from the repository root in MATLAB to plot the Lab 5 chirp before and after FIR filtering, then inspect the first 250 samples of the Lab 6 IIR impulse response. It uses only the saved MAT files.
-
-```matlab
-x = load('Lab 5/x_f.mat');
-y = load('Lab 5/y1_f.mat');
-h = load('Lab 6/hn.mat');
-
-subplot(2,1,1)
-plot(0:numel(x.x_f)-1, x.x_f, 0:numel(y.y1_f)-1, y.y1_f)
-legend('Input chirp', 'FIR output')
-xlabel('Sample index')
-subplot(2,1,2)
-stem(0:numel(h.hn)-1, h.hn, '.')
-title('IIR impulse response')
-xlabel('Sample index')
-```
-
-The 1,024-sample chirp produces 1,040 samples after full convolution with the 17-tap FIR filter.
-
 ## Running the lab scripts
 
 - **Labs 1–2.** The MATLAB listings begin on PDF page 20 of Lab 1 and PDF page 19 of Lab 2. Both are in the report appendices.
